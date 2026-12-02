@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#526b5c">
+  <meta name="description" content="Record employee start and end times and calculate regular and overtime hours.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Time & Attendance">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+  <title>Employee Time and Attendance Calculator</title>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar"><a class="brand" href="./"><span class="brand-mark">T</span>Time & Attendance</a><button id="install-button" type="button">Install app</button></header>
+    <section class="hero"><div><p class="eyebrow">WORK HOURS, MADE CLEAR</p><h1>Track time.<br><span>Know the hours.</span></h1><p class="hero-copy">Record each shift and separate regular hours from overtime.</p></div><div class="hero-art" aria-hidden="true"><div class="clock"><span class="clock-hand hand-one"></span><span class="clock-hand hand-two"></span><i></i></div><div class="clock-spark">✦</div></div></section>
+
+    <section class="settings-card"><div class="settings-copy"><p class="eyebrow">WORK RULE</p><h2>Regular hours per shift</h2><p>Hours above this limit count as overtime.</p></div><label class="limit-input"><input id="regular-limit" type="number" min="0.25" step="0.25" value="8" aria-label="Regular hours per shift"><span>hours</span></label></section>
+
+    <section class="summary-grid" aria-label="Hours summary"><article class="summary-card"><span class="summary-icon">◷</span><p>Total shifts</p><strong id="shift-count">0</strong></article><article class="summary-card"><span class="summary-icon regular-icon">✓</span><p>Regular hours</p><strong id="regular-total">0.00</strong></article><article class="summary-card"><span class="summary-icon overtime-icon">＋</span><p>Overtime hours</p><strong id="overtime-total">0.00</strong></article><article class="summary-card"><span class="summary-icon worked-icon">⌁</span><p>Total worked</p><strong id="worked-total">0.00</strong></article></section>
+
+    <section class="main-grid">
+      <section class="panel form-panel"><div class="section-heading"><div><p class="eyebrow">NEW TIME RECORD</p><h2>Add a shift</h2></div><span class="step-badge">01</span></div>
+        <form id="shift-form">
+          <label for="employee-name">Employee name</label><input id="employee-name" type="text" maxlength="60" placeholder="e.g. Alex Rivera" required>
+          <label for="shift-date">Work date</label><input id="shift-date" type="date" required>
+          <div class="time-grid"><div><label for="start-time">Start time</label><input id="start-time" type="time" required></div><div><label for="end-time">End time</label><input id="end-time" type="time" required></div></div>
+          <label for="break-minutes">Unpaid break (minutes)</label><input id="break-minutes" type="number" min="0" step="1" value="0" placeholder="e.g. 60">
+          <p class="hint">If the end time is earlier than the start time, it is counted as the next day.</p>
+          <button class="add-button" type="submit">＋ Save time record</button>
+          <p id="form-error" class="form-error" role="alert" hidden></p>
+        </form>
+      </section>
+
+      <section class="panel records-panel"><div class="section-heading records-heading"><div><p class="eyebrow">RECORDED SHIFTS</p><h2>Attendance history</h2></div><span id="record-count" class="record-count">0 records</span></div>
+        <div class="toolbar"><label class="search-box"><span>⌕</span><input id="search-input" type="search" placeholder="Search employee" aria-label="Search employee"></label><select id="sort-select" aria-label="Sort records"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="name">Employee name</option></select></div>
+        <div class="table-wrap"><table><thead><tr><th>EMPLOYEE / DATE</th><th>SHIFT</th><th>REGULAR</th><th>OVERTIME</th><th></th></tr></thead><tbody id="records-body"></tbody></table><div id="empty-state" class="empty-state"><span>◷</span><p>No time records yet.<br>Add a shift to get started.</p></div></div>
+      </section>
+    </section>
+    <footer><span>Employee Time and Attendance Calculator</span><span>Records are saved on this device.</span></footer>
+  </main>
+</body>
+</html>
